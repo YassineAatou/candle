@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections | Atlas Light 🕯️</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        Free shipping on all orders over 50Dh
+        
+        | Fast delivery guaranteed
+    </div>
+
+    <!-- Navigation -->
+    <header class="header">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-seedling" style="color: var(--primary-color);"></i> Atlas Light 🕯️</a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collections.html" class="active">Collections</a></li>
+                    <li><a href="products.html">Shop Wax</a></li>
+                    <li><a href="about.html">About Us</a></li>
+
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <i class="fas fa-search"></i>
+                <a href="/login.html" style="color: inherit;"><i class="far fa-user"></i></a>
+                <div class="cart-icon-wrapper" id="cart-toggle" style="position: relative; cursor: pointer;">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                    
+                    <!-- Shopping List Dropdown (Qama) -->
+                    <div class="cart-dropdown" id="cart-dropdown">
+                        <div class="cart-header">
+                            <h4>Your Shopping List</h4>
+                            <i class="fas fa-times" id="close-cart"></i>
+                        </div>
+                        <div class="cart-items" id="cart-items">
+                            <p class="empty-cart">Your cart is empty.</p>
+                        </div>
+                        <div class="cart-footer">
+                            <div class="cart-total">Total: $<span id="cart-total">0.00</span></div>
+                            <button class="btn btn-primary" style="width:100%; padding: 10px;" onclick="window.location.href='checkout.html'">Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header" style="padding: 60px 0; background-color: var(--bg-light); text-align: center;">
+        <h1 style="font-family: var(--font-heading); font-size: 3rem; color: var(--dark-color);">Our Collections</h1>
+        <p style="color: var(--text-light); font-size: 1.1rem; max-width: 600px; margin: 10px auto 0;">Explore our curated lines of premium wax melts, designed to set the perfect mood.</p>
+    </div>
+
+    <!-- Collections -->
+    <section class="collections" style="padding-top: 40px;">
+        <div class="container">
+            <div class="collection-grid" style="grid-template-columns: repeat(2, 1fr); gap: 40px;">
+                <div class="collection-card" style="height: 500px;">
+                    <img src="https://images.unsplash.com/photo-1605651202774-7d573fd3f12d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Everyday Line" style="height: 100%;">
+                    <div class="collection-info" style="background: linear-gradient(transparent, rgba(89, 13, 34, 0.9));">
+                        <h3>Everyday Line</h3>
+                        <p>Perfect scents for your daily routine.</p>
+                    </div>
+                </div>
+                <div class="collection-card" style="height: 500px;">
+                    <img src="/candel3.jpg" alt="Spring Moments" style="height: 100%;">
+                    <div class="collection-info" style="background: linear-gradient(transparent, rgba(89, 13, 34, 0.9));">
+                        <h3>Spring Moments</h3>
+                        <p>Blooming florals and fresh mornings.</p>
+                    </div>
+                </div>
+                <div class="collection-card" style="height: 500px;">
+                    <img src="/candel2.jpg" alt="Vintage Classics" style="height: 100%;">
+                    <div class="collection-info" style="background: linear-gradient(transparent, rgba(89, 13, 34, 0.9));">
+                        <h3>Vintage Classics</h3>
+                        <p>Nostalgic aromas with a timeless touch.</p>
+                    </div>
+                </div>
+                <div class="collection-card" style="height: 500px;">
+                    <img src="/candel4.jpg" alt="Summer Essentials" style="height: 100%;">
+                    <div class="collection-info" style="background: linear-gradient(transparent, rgba(89, 13, 34, 0.9));">
+                        <h3>Summer Essentials</h3>
+                        <p>Vibrant, fruity, and refreshing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3><i class="fas fa-seedling" style="color: var(--primary-color);"></i> Atlas Light 🕯️.</h3>
+                <p>Your premium destination for beautiful pink and red scented wax melts. Create an atmosphere full of style and warmth in every room.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="products.html">All Wax Melts</a></li>
+                    <li><a href="collections.html">Collections</a></li>
+                    <li><a href="#">Gift Sets</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Stay Inspired</h4>
+                <p>Subscribe to our newsletter for exclusive offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Atlas Light 🕯️. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

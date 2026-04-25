@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Owner Dashboard (Commande) | Atlas Light 🕯️</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body style="background-color: #f9f9f9; padding-bottom: 50px;">
+    <!-- Top Bar -->
+    <div class="top-bar" style="background-color: var(--dark-color); padding: 15px 0;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: bold; font-size: 1.1rem;"><i class="fas fa-lock"></i> Owner Dashboard</span>
+            <a href="index.html" style="color: #fff; text-decoration: underline;"><i class="fas fa-store"></i> Back to Store</a>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="container" style="padding-top: 40px; margin-bottom: 30px;">
+        <h1 style="font-family: var(--font-heading); font-size: 2.5rem; color: var(--dark-color); border-bottom: 3px solid var(--primary-color); padding-bottom: 10px; display: inline-block;">Received Orders (Commande)</h1>
+        <p style="color: var(--text-light); margin-top: 10px; font-size: 1.1rem;">Manage all customer requirements, phone numbers, and total prices.</p>
+    </div>
+
+    <!-- Orders Section -->
+    <section class="container" id="orders-container">
+        <!-- Orders injected by JS -->
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Simple Password Protection for the Owner
+            const password = prompt("Enter Owner Password (hint: type 'admin'):");
+            if (password !== 'admin') {
+                document.body.innerHTML = `
+                <div style="height: 100vh; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; background: #fff;">
+                    <i class="fas fa-lock" style="font-size: 4rem; color: var(--dark-color); margin-bottom: 20px;"></i>
+                    <h1 style="font-family: var(--font-heading); color: var(--dark-color);">Access Denied</h1>
+                    <p style="color: var(--text-light); margin-top: 10px;">You must be the store owner to view this page.</p>
+                    <a href="index.html" class="btn btn-primary" style="margin-top: 20px;">Return to Store</a>
+                </div>`;
+                return;
+            }
+
+            renderOrders();
+        });
+
+        function renderOrders() {
+            const container = document.getElementById('orders-container');
+            const orders = JSON.parse(localStorage.getItem('adminOrders')) || [];
+
+            if (orders.length === 0) {
+                container.innerHTML = `
+                <div style="background: #fff; padding: 40px; text-align: center; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                    <i class="fas fa-box-open" style="font-size: 3rem; color: #ddd; margin-bottom: 15px;"></i>
+                    <h3 style="color: var(--text-light);">No orders received yet.</h3>
+                </div>`;
+                return;
+            }
+
+            let html = '';
+            // Show newest orders first
+            orders.reverse().forEach(order => {
+                let itemsHtml = '';
+                order.items.forEach(item => {
+                    itemsHtml += `
+                    <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding: 8px 0;">
+                        <span><span style="font-weight: bold; color: var(--dark-color);">${item.quantity}x</span> ${item.name}</span>
+                        <span style="color: var(--primary-color); font-weight: bold;">${(item.price * item.quantity).toFixed(2)}Dh</span>
+                    </div>`;
+                });
+
+                html += `
+                <div style="background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); margin-bottom: 30px; border-left: 6px solid var(--primary-color);">
+                    
+                    <!-- Order Header -->
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--bg-light); padding-bottom: 15px; margin-bottom: 20px;">
+                        <h2 style="font-family: var(--font-heading); color: var(--dark-color); margin: 0;"><i class="fas fa-receipt"></i> Order ${order.id}</h2>
+                        <span style="background: var(--bg-light); color: var(--text-light); padding: 5px 15px; border-radius: 20px; font-size: 0.9rem;">
+                            <i class="far fa-clock"></i> ${order.date}
+                        </span>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+                        <!-- Customer Details -->
+                        <div>
+                            <h4 style="color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; margin-bottom: 15px;">Customer Details</h4>
+                            
+                            <div style="margin-bottom: 15px;">
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Name</div>
+                                <div style="font-weight: bold; color: var(--dark-color); font-size: 1.1rem;">${order.name}</div>
+                            </div>
+                            
+                            <div style="margin-bottom: 15px;">
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Phone Number</div>
+                                <div style="font-weight: bold; color: var(--primary-color); font-size: 1.2rem; background: var(--bg-light); display: inline-block; padding: 5px 15px; border-radius: 4px;">
+                                    <i class="fas fa-phone-alt"></i> ${order.phone}
+                                </div>
+                            </div>
+
+                            <div style="margin-bottom: 15px;">
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Shipping Address</div>
+                                <div style="color: var(--text-main);">${order.address}</div>
+                            </div>
+
+                            <div>
+                                <div style="font-size: 0.85rem; color: var(--text-light);">Special Requirements / Notes</div>
+                                <div style="background: #fff9fa; border: 1px solid var(--secondary-color); padding: 15px; border-radius: 4px; margin-top: 5px; color: var(--dark-color); font-style: italic;">
+                                    "${order.requirements || 'No special requirements added.'}"
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Order Items & Total -->
+                        <div style="background: var(--bg-light); padding: 25px; border-radius: 8px;">
+                            <h4 style="color: var(--text-light); text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem; margin-bottom: 15px;">Purchased Wax</h4>
+                            
+                            <div style="margin-bottom: 20px;">
+                                ${itemsHtml}
+                            </div>
+
+                            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 2px solid var(--secondary-color); padding-top: 15px;">
+                                <span style="font-size: 1.2rem; font-weight: bold; color: var(--dark-color);">Total Paid:</span>
+                                <span style="font-size: 1.8rem; font-weight: bold; color: var(--primary-color);">$${order.total}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>`;
+            });
+
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

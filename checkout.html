@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Atlas Light 🕯️</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        Free shipping on all orders over 50Dh
+        | Fast delivery guaranteed
+    </div>
+
+    <!-- Navigation -->
+    <header class="header">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-seedling" style="color: var(--primary-color);"></i> Atlas Light 🕯️</a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collections.html">Collections</a></li>
+                    <li><a href="products.html">Shop Wax</a></li>
+                    <li><a href="about.html">About Us</a></li>
+
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <i class="fas fa-search"></i>
+                <a href="login.html" style="color: inherit;"><i class="far fa-user"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header" style="padding: 40px 0 20px; background-color: var(--bg-light); text-align: center;">
+        <h1 style="font-family: var(--font-heading); font-size: 2.5rem; color: var(--dark-color);">Complete Your Order</h1>
+    </div>
+
+    <!-- Checkout Section -->
+    <section class="container" style="padding: 60px 20px; display: flex; gap: 40px; flex-wrap: wrap;">
+        <!-- Checkout Form -->
+        <div style="flex: 1; min-width: 300px;">
+            <div class="auth-card" style="background: #fff; padding: 40px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); width: 100%;">
+                <h3 style="font-family: var(--font-heading); color: var(--dark-color); margin-bottom: 20px;">Shipping Details</h3>
+                <form id="checkout-form">
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="order-name" style="display: block; margin-bottom: 8px; font-weight: bold; color: var(--dark-color); font-size: 0.9rem;">Full Name</label>
+                        <input type="text" id="order-name" class="form-control" style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 4px; font-family: var(--font-body); font-size: 1rem;" placeholder="yassine aatou" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="order-phone" style="display: block; margin-bottom: 8px; font-weight: bold; color: var(--dark-color); font-size: 0.9rem;">Phone Number <span style="color: var(--primary-color);">*</span></label>
+                        <input type="tel" id="order-phone" class="form-control" style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 4px; font-family: var(--font-body); font-size: 1rem;" placeholder="+212 600000000" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label for="order-address" style="display: block; margin-bottom: 8px; font-weight: bold; color: var(--dark-color); font-size: 0.9rem;">Shipping Address</label>
+                        <input type="text" id="order-address" class="form-control" style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 4px; font-family: var(--font-body); font-size: 1rem;" placeholder="" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 25px;">
+                        <label for="order-reqs" style="display: block; margin-bottom: 8px; font-weight: bold; color: var(--dark-color); font-size: 0.9rem;">Special Requirements / Notes</label>
+                        <textarea id="order-reqs" class="form-control" style="width: 100%; padding: 12px 15px; border: 1px solid #ddd; border-radius: 4px; font-family: var(--font-body); font-size: 1rem; resize: vertical;" rows="4" placeholder="Any specific requirements or delivery instructions?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Place Order</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div style="flex: 1; min-width: 300px;">
+            <div style="background: var(--bg-light); padding: 40px; border-radius: 8px; border: 1px solid var(--secondary-color);">
+                <h3 style="font-family: var(--font-heading); color: var(--dark-color); margin-bottom: 20px; border-bottom: 2px solid var(--secondary-color); padding-bottom: 10px;">Order Summary</h3>
+                <div id="checkout-items" style="margin-bottom: 20px;">
+                    <!-- Items injected by JS -->
+                </div>
+                <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.3rem; color: var(--dark-color); border-top: 2px solid var(--secondary-color); padding-top: 20px;">
+                    <span>Total:</span>
+                    <span><span id="checkout-total">0.00</span>Dh</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3><i class="fas fa-seedling" style="color: var(--primary-color);"></i> Atlas Light 🕯️.</h3>
+                <p>Your premium destination for beautiful pink and red scented wax melts.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Atlas Light 🕯️. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('checkout-items');
+            const totalEl = document.getElementById('checkout-total');
+            
+            if (cartItems.length === 0) {
+                container.innerHTML = '<p>Your cart is empty.</p>';
+                return;
+            }
+            
+            let html = '';
+            let total = 0;
+            cartItems.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                html += `
+                <div style="display: flex; justify-content: space-between; margin-bottom: 15px; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <img src="${item.image}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                        <div>
+                            <div style="font-weight: bold; color: var(--dark-color);">${item.name}</div>
+                            <div style="font-size: 0.85rem; color: var(--text-light);">Qty: ${item.quantity} &times; ${item.price.toFixed(2)}Dh</div>
+                        </div>
+                    </div>
+                    <div style="font-weight: bold; color: var(--primary-color);">${itemTotal.toFixed(2)}Dh</div>
+                </div>`;
+            });
+            container.innerHTML = html;
+            totalEl.innerText = total.toFixed(2);
+        });
+
+        document.getElementById('checkout-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (cartItems.length === 0) {
+                alert('Your cart is empty! Please add some wax melts before checking out.');
+                window.location.href = 'products.html';
+                return;
+            }
+
+            const btn = this.querySelector('button');
+            btn.innerText = 'Processing...';
+
+            const newOrder = {
+                id: 'ORD-' + Math.floor(Math.random() * 1000000),
+                date: new Date().toLocaleString(),
+                name: document.getElementById('order-name').value,
+                phone: document.getElementById('order-phone').value,
+                address: document.getElementById('order-address').value,
+                requirements: document.getElementById('order-reqs').value,
+                items: [...cartItems],
+                total: document.getElementById('checkout-total').innerText
+            };
+
+            // Save to admin
+            let adminOrders = JSON.parse(localStorage.getItem('adminOrders')) || [];
+            adminOrders.push(newOrder);
+            localStorage.setItem('adminOrders', JSON.stringify(adminOrders));
+
+            // 📩 SEND EMAIL (IMPORTANT)
+            sendOrderWhatsApp(newOrder);
+
+            // Clear cart
+            cartItems = [];
+            localStorage.setItem('cartItems', JSON.stringify(cartItems));
+
+            sendOrderWhatsApp(newOrder); // 🔥 هنا كيتحل واتساب
+
+            setTimeout(() => {
+                alert('Order sent via WhatsApp!');
+                window.location.href = 'index.html';
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>

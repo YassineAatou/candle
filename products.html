@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Wax | Atlas Light 🕯️</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        Free shipping on all orders over 50Dh | Fast delivery guaranteed
+    </div>
+
+    <!-- Navigation -->
+    <header class="header">
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="index.html"><i class="fas fa-seedling" style="color: var(--primary-color);"></i> Atlas Light 🕯️</a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="collections.html">Collections</a></li>
+                    <li><a href="products.html" class="active">Shop Wax</a></li>
+                    <li><a href="about.html">About Us</a></li>
+
+                </ul>
+            </nav>
+            <div class="nav-icons">
+                <i class="fas fa-search"></i>
+                <a href="login.html" style="color: inherit;"><i class="far fa-user"></i></a>
+                <div class="cart-icon-wrapper" id="cart-toggle" style="position: relative; cursor: pointer;">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                    
+                    <!-- Shopping List Dropdown (Qama) -->
+                    <div class="cart-dropdown" id="cart-dropdown">
+                        <div class="cart-header">
+                            <h4>Your Shopping List</h4>
+                            <i class="fas fa-times" id="close-cart"></i>
+                        </div>
+                        <div class="cart-items" id="cart-items">
+                            <p class="empty-cart">Your cart is empty.</p>
+                        </div>
+                        <div class="cart-footer">
+                            <div class="cart-total">Total: $<span id="cart-total">0.00</span></div>
+                            <button class="btn btn-primary" style="width:100%; padding: 10px;" onclick="window.location.href='checkout.html'">Checkout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header" style="padding: 60px 0; background-color: var(--bg-light); text-align: center;">
+        <h1 style="font-family: var(--font-heading); font-size: 3rem; color: var(--dark-color);">Shop All Wax Melts</h1>
+        <p style="color: var(--text-light); font-size: 1.1rem; max-width: 600px; margin: 10px auto 0;">Hand-poured, premium quality scented wax melts in beautiful shades of pink.</p>
+    </div>
+
+    <!-- Products Section -->
+    <section class="products container" style="padding-top: 40px;">
+        <!-- Owner Button -->
+    <button class="" onclick="openAdmin()" style="background: linear-gradient(135deg, #ff6b81, #ff3b5c);margin: 10px; color: #fff;border: none;padding: 12px 20px;border-radius: 30px;font-size: 14px;font-weight: 600;cursor: pointer;transition: all 0.3s ease;box-shadow: 0 5px 15px rgba(255, 59, 92, 0.3);">Add products</button>
+
+    <!-- Admin Panel -->
+    <div id="admin-panel" style="display:none; margin-bottom:20px; padding:15px; border:1px solid #ccc;">
+        <h2>Add Product</h2>admin-panel
+
+        <input type="text" id="p-name" placeholder="Name"><br>
+        <input type="text" id="p-category" placeholder="Category"><br>
+        <input type="number" id="p-price" placeholder="Price"><br>
+        <input type="file" id="p-image-file" accept="image/*"><br>
+        <img id="preview" style="width:100px; display:none; margin-top:10px;">
+        <textarea id="p-description" placeholder="Description"></textarea><br>
+        <input type="text" id="p-wax" placeholder="Wax Type"><br>
+
+        <button onclick="addProduct()">Add</button>
+        <button onclick="closeAdmin()">Close</button>
+    </div>
+        <!-- Products injected by JS -->
+        <div class="product-grid" id="product-grid"></div>
+            <!-- Products injected by JS -->
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark">
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <h3><i class="fas fa-seedling" style="color: var(--primary-color);"></i> Atlas Light 🕯️.</h3>
+                <p>Your premium destination for beautiful pink and red scented wax melts. Create an atmosphere full of style and warmth in every room.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="products.html">All Wax Melts</a></li>
+                    <li><a href="collections.html">Collections</a></li>
+                    <li><a href="#">Gift Sets</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Customer Service</h4>
+                <ul>
+                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Stay Inspired</h4>
+                <p>Subscribe to our newsletter for exclusive offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Atlas Light 🕯️. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
